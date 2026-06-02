@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H Play Store - Secure Downloads</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* Header & Navbar */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .navbar {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #01875f;
+            /* Play Store Green Theme */
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background-color: #f1f3f4;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            background-color: #ffffff;
+            border-color: #01875f;
+            box-shadow: 0 0 0 2px rgba(1, 135, 95, 0.2);
+        }
+
+        /* Tabs (Android / PC) */
+        .tabs-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background-color: #e8f0fe;
+            color: #1967d2;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: #01875f;
+            color: white;
+        }
+
+        /* Main Content Grid */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            font-size: 22px;
+            border-left: 4px solid #01875f;
+            padding-left: 10px;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* App/Software Card */
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #f1f3f4;
+            border-radius: 16px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #202124;
+        }
+
+        .card-developer {
+            font-size: 13px;
+            color: #5f6368;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #01875f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.2s;
+        }
+
+        .download-btn:hover {
+            background-color: #006648;
+        }
+
+        /* Message for No Results */
+        .no-results {
+            text-align: center;
+            font-size: 18px;
+            color: #5f6368;
+            grid-column: 1 / -1;
+            padding: 40px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">🛍️ H Play Store</a>
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search apps or software...">
+            </div>
+        </div>
+    </header>
+
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="filterCategory('all', this)">All</button>
+        <button class="tab-btn" onclick="filterCategory('android', this)">Android Apps</button>
+        <button class="tab-btn" onclick="filterCategory('pc', this)">PC Software</button>
+    </div>
+
+    <main class="main-container">
+        <h2 class="section-title" id="displayTitle">All Available Downloads</h2>
+
+        <div class="items-grid" id="itemsGrid">
+
+            <div class="card" data-category="android" data-name="chat messenger whatsapp">
+                <div>
+                    <div class="card-icon">💬</div>
+                    <div class="card-title">Chat Messenger</div>
+                    <div class="card-developer">Android App • 35 MB</div>
+                </div>
+                <a href="#" class="download-btn">Install</a>
+            </div>
+
+            <div class="card" data-category="android" data-name="photo editor pro">
+                <div>
+                    <div class="card-icon">📸</div>
+                    <div class="card-title">Photo Editor Pro</div>
+                    <div class="card-developer">Android App • 52 MB</div>
+                </div>
+                <a href="#" class="download-btn">Install</a>
+            </div>
+
+            <div class="card" data-category="pc" data-name="office suite word excel">
+                <div>
+                    <div class="card-icon">📊</div>
+                    <div class="card-title">Office Suite</div>
+                    <div class="card-developer">PC Software • 450 MB</div>
+                </div>
+                <a href="#" class="download-btn">Install</a>
+            </div>
+
+            <div class="card" data-category="pc" data-name="antivirus secure shield">
+                <div>
+                    <div class="card-icon">🛡️</div>
+                    <div class="card-title">Secure Shield Antivirus</div>
+                    <div class="card-developer">PC Software • 95 MB</div>
+                </div>
+                <a href="#" class="download-btn">Install</a>
+            </div>
+
+            <div class="no-results" id="noResultsMessage">No apps or software found.</div>
+
+        </div>
+    </main>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const cards = document.querySelectorAll('.card');
+        const noResultsMessage = document.getElementById('noResultsMessage');
+        let currentCategory = 'all';
+
+        // Live Search Functionality
+        searchInput.addEventListener('input', function () {
+            filterItems();
+        });
+
+        // Category Filter Functionality
+        function filterCategory(category, button) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            currentCategory = category;
+
+            const title = document.getElementById('displayTitle');
+            if (category === 'all') title.innerText = "All Available Downloads";
+            if (category === 'android') title.innerText = "Android Apps";
+            if (category === 'pc') title.innerText = "PC Software";
+
+            filterItems();
+        }
+
+        // Combined Filter (Search + Category)
+        function filterItems() {
+            const searchValue = searchInput.value.toLowerCase().trim();
+            let visibleCardsCount = 0;
+
+            cards.forEach(card => {
+                const cardName = card.getAttribute('data-name').toLowerCase();
+                const cardCategory = card.getAttribute('data-category');
+
+                const matchesCategory = (currentCategory === 'all' || cardCategory === currentCategory);
+                const matchesSearch = cardName.includes(searchValue);
+
+                if (matchesCategory && matchesSearch) {
+                    card.style.display = 'flex';
+                    visibleCardsCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (visibleCardsCount === 0) {
+                noResultsMessage.style.display = 'block';
+            } else {
+                noResultsMessage.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>
